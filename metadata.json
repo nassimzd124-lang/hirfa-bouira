@@ -1,0 +1,6 @@
+{
+  "name": "حِرفة البويرة",
+  "description": "منصة محلية خفيفة تربط زبائن وحرفيي ولاية البويرة (45 بلدية) مع مزامنة Supabase، عمل دون إنترنت، تحقق حقيقي للصور، ودردشة صوتية وموقع.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

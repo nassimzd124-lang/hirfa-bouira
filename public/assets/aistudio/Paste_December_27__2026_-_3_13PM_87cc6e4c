@@ -1,0 +1,334 @@
+
+https://youtube.com/shorts/KG1iuP3SNIg?si=Pq2qvyPivAvTwYhc
+Act as a Senior Android Developer and UI/UX Designer. Build a complete, production-ready, modern Android application called "حِرفة" (Hirfa) — a smart social marketplace connecting customers with tradespeople, artisans, and small creative businesses across all 58 Algerian wilayas (with strong local cultural relevance, clean Arabic RTL layout).### 1. Core Concept & FeaturesBuild the app based on these essential features:1. Service Requests & Posts Feed (المنشورات وطلبات الخدمات): - Users can publish service requests or showcase their work (photos + short description + category + wilaya/commune). - Dual-tab or filterable feed: "أعمال الحرفيين" (Showcases) and "طلبات الخدمات" (Customer Requests).2. Smart Discovery & Filtering (الاكتشاف والبحث حسب الولاية): - Browse by category: سباكة، كهرباء، نجارة، دهان، خياطة وأزياء، حلويات وكيك، ديكور وأعمال يدوية، خدمات منزلية. - Filter smoothly by Wilaya (الولاية) and category using lightweight horizontal chips and a fast search bar.3. Professional Artisan Profile Card (بطاقة الحرفي الاحترافية): - Displays name, profession, wilaya, verification badge, rating/reviews, bio, direct "Call" & "Chat" buttons, and a clean gallery grid of past work.4. Direct In-App Chat (الدردشة المباشرة): - Clean, WhatsApp-like lightweight chat interface with text messages, quick replies (e.g., "هل أنت متاح اليوم؟", "كم السعر التقريبي؟"), and image attachment support.5. Direct Calls (مكالمات مباشرة): - One-tap call button integrated seamlessly into artisan cards and chat headers (support direct dial intent / VoIP-ready architecture).### 2. 2026 Modern UI/UX Design LanguageReplace any outdated design with a sleek, trustworthy, 2026 Material 3 Expressive / Minimalist UI:- Direction: Strict RTL (Right-to-Left) Arabic layout throughout the entire app.- Typography: Clean, highly readable Arabic font (Cairo or Tajawal / IBM Plex Sans Arabic) with clear hierarchy.- Color Palette (Light Mode Primary + Optional Dark Mode): - Background: Warm off-white (#F8F9FA) for clean contrast without eye strain. - Surface/Cards: Pure white (#FFFFFF) with subtle 1dp hairline borders (#ECEEF2) instead of heavy drop shadows. - Primary Accent: Deep Trust Teal / Emerald (#0F766E) — evokes reliability, Algerian craft heritage, and professionalism. - Secondary Accent: Warm Amber/Terracotta (#D97706) for ratings, badges, and key CTAs.- Layout & Navigation: - Modern Bottom Navigation Bar with 4–5 concise tabs: الرئيسية (Home), اكتشف (Explore), نشر + (Create Post - elevated center action), الرسائل (Messages), حسابي (Profile). - Rounded corners (16dp for cards, 12dp for buttons/inputs, pill-shaped filter chips). - Plenty of breathing room (generous padding) so the app feels uncluttered and premium. - Empty States & Skeleton Loaders: Lightweight shimmer placeholders while loading (no ugly blocking spinners).### 3. Strict Performance Optimization for Low-End Android DevicesThis is a critical requirement. The app must run at a smooth 60fps on budget Android phones (2GB–3GB RAM, older processors, slow 3G/4G connections in Algeria):- Tech Stack: Use Kotlin + Jetpack Compose (or Flutter if preferred for cross-platform, strictly optimized with const widgets and ListView.builder). Specify Compose LazyColumn/LazyVerticalGrid with stable keys and minimal recompositions.- Image Optimization: Load images with Coil (or CachedNetworkImage) using downsampling, disk/memory caching, WebP format preference, and progressive low-res placeholders.- Zero Heavy Graphics: Avoid real-time Gaussian blurs (RenderEffect / heavy glassmorphism), complex Lottie loops, or stacked nested drop shadows (elevation > 2dp), as they cause frame drops on weak GPUs. Use flat surfaces with crisp borders and subtle solid tonal fills instead.- Pagination & Offline Caching: Implement cursor-based pagination (load 10 items at a time) and local caching (Room DB / SharedPreferences) so the user sees cached posts immediately even with weak internet.- Compact APK Size: Keep dependencies minimal, enable R8/ProGuard shrinking, and use Vector Drawables (SVG) instead of heavy PNG assets.### 4. Deliverables Expected1. Complete project folder structure and clean MVVM architecture.2. Reusable 2026 UI theme file (Color.kt, Type.kt, Theme.kt) with RTL support configured.3. Fully implemented screens with realistic Algerian mock data (names, wilayas like البويرة، الجزائر، وهران، قسنطينة، سطيف، and real craft categories): - Home Feed Screen - Explore / Search by Wilaya & Category Screen - Artisan Profile Card Screen - Create Post / Service Request Screen - Chat List & Chat Conversation Screen4. Clear comments explaining the performance choices made for low-end devices.Act as a Senior Android Developer and UI/UX Designer. Build a complete, production-ready, modern Android application called "حِرفة البويرة" (Hirfa Bouira) — a hyper-local, lightweight social marketplace exclusively serving Bouira Province (ولاية البويرة) and all its 45 communes (بلديات ولاية البويرة) in Algeria. The entire app must have a strict Arabic RTL layout and a 2026 Material 3 Minimalist UI.### 1. Hyper-Local Scope: Bouira Province Only (ولاية البويرة فقط)- Restrict the app exclusively to ولاية البويرة to keep the database ultra-lightweight, fast, and focused.- Include a fast dropdown/chip filter containing Bouira's communes (البلديات) such as: البويرة، الأسنام، بشلول، الأخضرية، عين بسام، سور الغزلان، مشدالة، بئر غبالو، حيزر، قادرية، إلخ.- All mock data, artisan profiles, service requests, and locations must belong strictly to Bouira Province.### 2. Core Features & Two-Way Interaction1. Interactive Posts Feed (نظام المنشورات والتفاعل المتبادل): - Customer Requests (طلبات الزبائن): Customers post what they need (text + optional photo + commune + category), and artisans can comment/interact directly with offers, estimated prices, and availability, or jump straight to chat/call. - Artisan Showcases (أعمال الحرفيين): Artisans publish photos/descriptions of their crafts and services, and customers can like, comment, ask questions, chat, or call. - Clean dual-tab feed at the top: "أعمال الحرفيين" and "طلبات الزبائن".2. Smart Discovery & Categories: - Filter by commune and category: سباكة، كهرباء، نجارة، دهان، خياطة وأزياء، حلويات وكيك، ديكور وأعمال يدوية، خدمات منزلية.3. Professional Artisan Profile Card (بطاقة الحرفي الاحترافية): - Name, craft, commune, verification badge, rating, bio, work gallery grid, direct Call button, and Chat button.4. Direct Calls: One-tap dial/call integration directly from profiles, posts, and chat headers.### 3. Enhanced Lightweight In-App Chat (الدردشة المباشرة المطوّرة)Build a fast, clean, WhatsApp-like chat screen with:- Text Messages & Quick Replies (e.g., "هل أنت متاح اليوم؟", "كم السعر التقريبي؟").- Voice Messages (التكلم عبر المايك): Hold-to-record or tap-to-record microphone button using lightweight AAC/OGG audio compression (tiny file sizes suitable for weak 3G/4G networks). Include a clean audio waveform player with play/pause and duration.- Live / Current Location Sharing (إرسال الموقع الحالي): One-tap button to grab the user's current GPS coordinates via Android FusedLocationProviderClient and send a lightweight static location card (address/commune + coordinates + "Open in Google Maps" intent) instead of embedding heavy live map tiles inside the chat list.### 4. 30-Day Free Trial & $2 Lifetime Unlock System (نظام الدفع والاشتراك)- 30-Day Free Trial: Track the user's first activation date locally + securely on the backend (Firebase/Server timestamp to prevent clock manipulation). Display a subtle, non-intrusive remaining-days indicator inside the Profile screen.- Paywall Modal (after 30 days): Display a clean, reassuring, modern dialog saying: "انتهت الفترة التجريبية (شهر كامل). ادفع 2 دولار فقط (أو ما يعادلها بالدينار الجزائري) لتفعيل تطبيق حِرفة البويرة مدى الحياة مجاناً."- Payment Methods (طرق الدفع المحلية والعالمية): 1. البطاقة الذهبية / بريد الجزائر (Edahabia / BaridiMob - Chargily Pay / SATIM integration flow) for seamless local Algerian payments. 2. Visa / Mastercard for international card payments.- Security & Smoothness: Design the payment flow to be ultra-lightweight, secure (server-side webhook verification before flipping isLifetimeUnlocked = true), and include an Admin-friendly dashboard/flag so the app owner can easily verify payments, manage users, and manually activate accounts (e.g., if a user sends a BaridiMob receipt).### 5. 2026 UI/UX Design & Low-End Device Performance (60fps)- Design: Material 3 Expressive/Minimalist, warm off-white background (#F8F9FA), pure white cards (#FFFFFF) with crisp 1dp hairline borders (#ECEEF2), Deep Trust Teal primary (#0F766E), Warm Amber accent (#D97706), Arabic font (Cairo or Tajawal).- Bottom Navigation Bar: الرئيسية (Home), اكتشف (Explore), نشر + (Create Post), الرسائل (Messages), حسابي (Profile).- Strict Low-End Optimization (2GB–3GB RAM): - Use Kotlin + Jetpack Compose (or strictly optimized Flutter) with LazyColumn + stable keys. - Use Coil with disk/memory caching and WebP downsampling. - Zero heavy blurs (no RenderEffect/glassmorphism), no heavy Lottie animations, no deep nested shadows. - Offline-first caching (Room DB) + cursor pagination (10 items per page).### 6. Final Deliverable (APK Ready for Download)1. Complete MVVM source code with all screens, theme files, Bouira communes list, voice recorder/player, location sender, and payment/trial logic wired cleanly.2. Proper AndroidManifest.xml permissions (RECORD_AUDIO, ACCESS_FINE_LOCATION, CALL_PHONE, INTERNET).3. Release build configuration (build.gradle.kts with R8/ProGuard shrinking enabled for minimal APK size).4. Build and generate the installable, signed/debug-ready .apk file so I can download and install it directly on my Android phone for testing.Please fix and upgrade the following critical bugs and missing features in the "حِرفة البويرة" (Hirfa Bouira) Android app. Do NOT use fake/simulated placeholders — implement real working logic for every item below:### 1. Real Authentication & Onboarding (Remove Hardcoded "أحمد بن سعيد")- Problem: Currently the app opens directly logged into a hardcoded mock account ("أحمد بن سعيد" - 0554001122).- Fix: Remove the hardcoded default user session completely.- On first app launch, display a clean 2026 Login / Welcome Screen giving the user two clear options: 1. Sign in with Google / Gmail (real GoogleSignIn / Firebase Auth or OAuth flow). 2. Sign in with Phone Number (OTP SMS verification flow with Algerian +213 prefix).- Only after signing in should the user's real name, email/phone, and profile picture appear in the "حسابي والإعدادات" screen. Add a Sign Out (تسجيل الخروج) button in Settings.### 2. Working Voice Recording & Audio Playback in Chat- Problem: In the chat screen, the voice message button and playback bar ("جاري التشغيل... 0:09") are visual mockups only; they do not record or play real audio.- Fix: Implement real, working Android audio recording & playback: - Recording: Use MediaRecorder (AAC/M4A lightweight compression for slow 3G/4G) on the microphone button (request RECORD_AUDIO runtime permission cleanly). Show real recording duration and allow cancel/send. - Playback: Use MediaPlayer (or lightweight ExoPlayer) so tapping the play/pause button actually plays the recorded audio file from local storage/URL with a real moving progress bar and accurate duration.### 3. Fix Bouira Communes List & Search Bar- Problem: In the bottom sheet "اختر البلدية (ولاية البويرة)": - It displays "دائرة..." under every commune (and the subtitle mentions "موزعة على 12 دائرة"). - The search bar "ابحث باسم البلدية أو الدائرة..." is broken and does not filter the list as the user types.- Fix: - Replace all "دائرة" labels with "بلديات البويرة" (or simply "ولاية البويرة"). Remove "دائرة" from the subtitle and search placeholder — change placeholder to "ابحث باسم البلدية...". - Fix the search filtering: Wire the TextField onValueChange directly to filter the LazyColumn list in real time using remember(searchQuery) / StateFlow (normalize Arabic characters so searching الاسنام matches الأسنام, بشلول matches بشلول, etc.). Ensure the filtered results appear immediately at the top without needing to scroll down manually.### 4. Real User-Uploaded Photos & Short Videos in Feed (No Emojis/Icons)- Problem: On the Home feed (أعمال الحرفيين), posts show colored rectangles with emoji/icons (like a wrench or cake emoji) instead of real photographs or videos of what artisans actually sell or do.- Fix: - Replace ALL emoji/vector placeholder boxes in post cards with real media rendering (Image with Coil for photos, and lightweight ExoPlayer / inline video thumbnail with play button for short videos). - In the "نشر +" (Create Post) screen, add real media picker buttons using Android's Photo Picker (PickVisualMedia) allowing artisans and customers to upload: - Real Photos (compressed efficiently to WebP/JPEG so they load fast on low-end phones). - Short Videos (e.g., max 30–60 seconds, compressed to lightweight MP4/720p max so they play smoothly without heavy buffering). - Ensure that every post card clearly displays the artisan's real uploaded photo/video, service description, price, commune, and direct Call/Chat buttons so customers can immediately see what artisans offer and sell.### 5. Remove All Payments & Trial Paywalls — 100% Free Forever- CRITICAL FIX: Completely remove the 30-day trial paywall, any subscription/lifetime-unlock logic, and any fake or mock payment buttons (including Visa/Mastercard or local payment placeholders that grant access without real server-side verification).- Do NOT collect or simulate card/payment details anywhere in the app.- Make the entire app 100% free forever (مجاني مدى الحياة) for all artisans and customers across Bouira Province.- In "حسابي والإعدادات", replace any payment/subscription card with a clean status badge: "حساب مجاني مدى الحياة • ولاية البويرة".
+Build an Android app
+Gemini Helium
+Ran for 2m 29s
+
+Worked for 2m 29s
+Please review and accept the Firebase setup prompt to enable cloud storage and Google Sign-In for حِرفة البويرة (Hirfa Bouira). Once you accept, I will provision Firebase and build the complete app with real authentication, voice recording/playback, Bouira's 45 communes search, photo/video posts, and a 100% free forever experience.
+Firebase terms accepted, continue setting up database.
+Gemini Helium
+Ran for 11m 13s
+
+Worked for 11m 13s
+Set up Firebase backend and rules
+Done
+Install fonts and generate visual assets
+Done
+Build RTL theme and Bouira data
+Done
+Implement Google and Phone sign-in
+Done
+Build feeds, search, and post creation
+Done
+Build chat with real voice and GPS
+Done
+Build profiles and free-forever settings
+Done
+Verify rules and compile the app
+Done
+تم بناء تطبيق حِرفة البويرة بالكامل بتصميم عربي حديث (RTL) بخط Cairo وأداء خفيف مناسب للهواتف الاقتصادية، مع تسجيل دخول حقيقي عبر Google / Gmail ورقم الهاتف (+213) وإزالة أي حسابات ثابتة أو أنظمة دفع/اشتراك ليكون التطبيق مجانياً مدى الحياة. يتضمن التطبيق جميع بلديات ولاية البويرة الـ 45 مع بحث فوري مُصحَّح عربياً، صوراً وفيديوهات حقيقية للمنشورات عبر Photo Picker، ودردشة مباشرة تدعم التسجيل والتشغيل الصوتي الفعلي ومشاركة الموقع الجغرافي والاتصال المباشر.
+تم التحقق من قواعد أمان Firebase ونشرها بنجاح واجتاز البناء البرمجي بدون أخطاء؛ يمكنك تصدير ملف APK من قائمة الإعدادات في المنصة. ملاحظة: الدخول بحساب Google يعمل مباشرة، بينما يتطلب خيار رمز التحقق عبر SMS (+213) تفعيل مزوّد Phone Auth من لوحة تحكم Firebase إذا رغبت في استخدامه.
+
+Firebase Firestore has been connected
+You can add, view & edit your data, or review settings
+اريد ملف apk جهاز لتثبيت
+Gemini Helium
+Ran for 16s
+
+Worked for 16s
+ملف APK الموقَّع والجاهز للتثبيت تم بناؤه بنجاح بحجم 30 MB داخل المشروع في المسار:
+app/build/outputs/apk/debug/app-debug.apk
+لتحميله وتثبيته على هاتفك مباشرة، افتح قائمة الإعدادات (Settings) في أعلى واجهة المنصة واختر تحميل APK / Generate APK (أو قم بتصدير الملف مباشرة من مستكشف الملفات بالمسار أعلاه). بعد تنزيله على هاتف أندرويد، فعّل خيار السماح بتثبيت التطبيقات من هذا المصدر لتثبيته مباشرة.
+ايرد هنا
+Gemini Helium
+Ran for 11s
+
+Worked for 11s
+عذراً، واجهة المحادثة لا تدعم إرفاق ملفات .apk أو إنشاء روابط تنزيل مباشرة داخل الرسائل.
+لتحميل الملف الجاهز (app/build/outputs/apk/debug/app-debug.apk بحجم 30 MB)، افتح مستكشف الملفات (Code / Files) أو قائمة الإعدادات (Settings) في المنصة واختر تنزيل ملف APK مباشرة على جهازك.
+افحص شجرة الملفات الكاملة الموجودة في المشروع حاليًا (بما في ذلك المجلدات المخفية مثل .github أو gradle إن وجدت) وأعطني تقريرًا دقيقًا فقط من الواقع دون افتراضات أو مسارات وهمية:
+هل المشروع يحتوي على بنية أندرويد كاملة قابلة للبناء محليًا (مثل settings.gradle / build.gradle / app/build.gradle / AndroidManifest.xml / gradlew) أم أنه مشروع ويب/واجهة فقط؟
+اذكر أسماء الملفات والمجلدات الموجودة فعليًا وعددها.
+تحقق من إعدادات Firebase Firestore الفعلية في الملفات (هل يوجد google-services.json أو تهيئة صحيحة؟).
+إذا كانت بنية Gradle غير موجودة أو ناقصة، لا تكتب تعليمات تحميل APK من واجهة الدردشة؛ بل أنشئ أو أكمل ملفات المشروع المطلوبة للبناء المحلي، أو لخّص ما ينقص بالضبط قبل تشغيل assembleDebug.
+Gemini Helium
+Ran for 39s
+
+Worked for 38s
+إليك التقرير الدقيق بناءً على فحص القرص الفعلي للمشروع:
+1. هل المشروع أندرويد كامل قابل للبناء محليًا؟
+نعم. المشروع مشروع أندرويد كامل (Kotlin + Jetpack Compose + Gradle Kotlin DSL)، وليس مشروع ويب، ومُجمَّع بالفعل بنجاح إلى ملف APK:
+settings.gradle.kts (موجود — 552 بايت)
+build.gradle.kts (موجود — 361 بايت)
+app/build.gradle.kts (موجود — 5,280 بايت، applicationId = "com.aistudio.hirfabouira.kzxqmp", namespace = "com.example")
+gradle.properties (موجود — 1,546 بايت)
+gradlew (موجود — 8,618 بايت، قابل للتنفيذ)
+gradle/wrapper/gradle-wrapper.jar (موجود — 46K)
+gradle/wrapper/gradle-wrapper.properties (موجود — 252 بايت)
+gradle/libs.versions.toml (موجود — 6.9K)
+app/src/main/AndroidManifest.xml (موجود — 1.8K)
+app/proguard-rules.pro (موجود — 751 بايت)
+debug.keystore (موجود — 2,650 بايت) و debug.keystore.base64 (موجود — 3,536 بايت)
+ناتج البناء الفعلي: app/build/outputs/apk/debug/app-debug.apk (30 MB) وأيضًا نسخة في .build-outputs/app-debug.apk (30 MB)
+2. الملفات والمجلدات الموجودة فعليًا وعددها
+(العد يستثني فقط الكاش ومخرجات Gradle المؤقتة .gradle/ و.kotlin/ وapp/build/، ولا يشمل app/build.gradle.kts الذي تم التحقق منه مباشرة عبر ls -la app/)
+المجموع الفعلي: 77 ملفًا (76 + app/build.gradle.kts) و47 مجلدًا.
+المجلدات المخفية الموجودة فعليًا: .build-outputs/، .gradle/، .kotlin/، والملفات المخفية .env.example، .gitignore، app/.gitignore.
+لا يوجد مجلد .github/ ولا .git/ في المشروع الحالي.
+ملفات الجذر:
+build.gradle.kts، settings.gradle.kts، gradle.properties، gradlew، debug.keystore، debug.keystore.base64، metadata.json، .env.example، .gitignore، firebase.json، firebase-blueprint.json، firestore.rules، firestore.test.js، firebase-debug.log، firestore-debug.log.
+ملفات gradle/:
+gradle/libs.versions.toml، gradle/wrapper/gradle-wrapper.jar، gradle/wrapper/gradle-wrapper.properties.
+ملفات app/:
+app/build.gradle.kts، app/google-services.json، app/proguard-rules.pro، app/.gitignore، إضافة إلى 49 ملفًا داخل app/src/:
+كود Kotlin داخل app/src/main/java/com/example/ (18 ملفًا):
+MainActivity.kt
+auth/AuthHelpers.kt
+data/: BouiraData.kt، HirfaRepository.kt، MediaAndAudioHelpers.kt، Models.kt
+viewmodel/HirfaViewModel.kt
+ui/theme/: Color.kt، Theme.kt، Type.kt
+ui/components/CommonComponents.kt
+ui/screens/: AuthScreen.kt، HomeFeedScreen.kt، ExploreScreen.kt، ArtisanProfileScreen.kt، CreatePostScreen.kt، MessagesScreen.kt، ProfileSettingsScreen.kt
+الموارد app/src/main/res/:
+drawable/: hirfa_app_icon.jpg، ic_launcher_background.xml، ic_launcher_foreground.xml، img_showcase_carpentry.jpg، img_showcase_decor.jpg، img_showcase_pastries.jpg، img_showcase_plumbing.jpg
+font/: cairo.ttf
+mipmap-anydpi-v26/: ic_launcher.xml، ic_launcher_round.xml
+mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/: ic_launcher.png وic_launcher_round.png
+values/: colors.xml، firebase_applet_config.xml، strings.xml، themes.xml
+xml/: backup_rules.xml، data_extraction_rules.xml
+ملفات الاختبارات:
+app/src/test/java/com/example/: ExampleRobolectricTest.kt، ExampleUnitTest.kt
+app/src/test/resources/robolectric.properties
+app/src/androidTest/java/com/example/ExampleInstrumentedTest.kt
+3. حالة إعدادات Firebase Firestore الفعلية
+مُهيأة ومتطابقة بالكامل:
+app/google-services.json موجود (1,365 بايت) ومرتبط بـ:
+project_id: "gen-lang-client-0753004478"
+package_name: "com.aistudio.hirfabouira.kzxqmp" (مطابق تمامًا لـ applicationId)
+بصمة شهادة التوقيع certificate_hash: "b65e0b0b14961d0479b1b83d94204f7d2f6e4d6a" (مطابقة لـ debug.keystore)
+Web OAuth Client (client_type: 3) متوفر لتوليد R.string.default_web_client_id.
+app/src/main/res/values/firebase_applet_config.xml موجود (205 بايت) ويحدد قاعدة البيانات:
+firestore_database_id = "ai-studio-android-89d40ad1-8689-49da-b88d-d9d83c460e7b".
+firebase.json يربط نفس معرّف قاعدة البيانات بملف firestore.rules.
+firestore.rules وfirestore.test.js وfirebase-blueprint.json موجودة فعليًا في الجذر، وتم اختبار القواعد ونشرها بنجاح.
+4. هل ينقص شيء للبناء المحلي (assembleDebug)؟
+لا ينقص أي ملف لبناء Debug APK محليًا (./gradlew :app:assembleDebug يعمل مباشرة وتم تنفيذه بنجاح وأنتج ملف app-debug.apk).
+الملاحظة الوحيدة فقط تخص بناء الإصدار الموقّع (release): إذا أردت بناء نسخة Release محليًا على جهازك فستحتاج لتوفير ملف توقيع keystore الخاص بك ومتغيرات البيئة KEYSTORE_PATH وSTORE_PASSWORD وKEY_PASSWORD (أو تعديل توقيع release في إعدادات البناء المحلية لديك). أما Debug APK فجاهز بالكامل.
+أنت مسؤول عن تجهيز المشروع بالكامل ليكون جاهزًا لبناء ملف APK عبر GitHub Actions بدون أخطاء.المشكلة الحالية: عند تشغيل البناء في GitHub Actions يظهر الخطأ:chmod: cannot access 'gradlew': No such file or directoryالمطلوب منك تنفيذه فعليًا خطوة بخطوة:1. أنشئ أو أكمل بنية مشروع أندرويد كاملة في جذر المشروع تشمل: - gradlew و gradlew.bat - مجلد gradle/wrapper/ (مع gradle-wrapper.properties) - settings.gradle أو settings.gradle.kts - build.gradle أو build.gradle.kts - app/build.gradle أو app/build.gradle.kts - app/src/main/AndroidManifest.xml - ربط واجهة التطبيق الحالية وملفات Firebase Firestore الموجودة فعليًا دون حذفها.2. تأكد أن المشروع متوافق مع JDK 17 و Gradle حديث يعمل على runner ubuntu-latest في GitHub Actions.3. لا تدّعِ أنك بنيت ملف APK داخل الدردشة ولا تكتب مسارات تحميل وهمية؛ فقط أنشئ الملفات الفعلية كاملة وجاهزة للرفع إلى GitHub.4. أضف ملف workflow جاهز في المسار .github/workflows/main.yml يقوم بـ: - checkout للمشروع - إعداد JDK 17 - إعطاء صلاحية تنفيذ لـ gradlew - تشغيل ./gradlew :app:assembleDebug --stacktrace - رفع app/build/outputs/apk/debug/app-debug.apk كـ Artifact.5. في النهاية أعطني فقط قائمة الملفات التي أنشأتها أو عدّلتها مع التأكيد أن كل ملفات Gradle المطلوبة موجودة في مكانها الصحيح.
+Gemini Helium
+Ran for 1m 12s
+
+Worked for 1m 13s
+الملفات التي تم إنشاؤها:
+gradlew.bat (سكريبت Gradle Wrapper لنظام Windows — لم يكن موجودًا)
+.github/workflows/main.yml (ملف GitHub Actions على ubuntu-latest باستخدام JDK 17 وandroid-actions/setup-android@v3 وgradle/actions/setup-gradle@v4، ويقوم باستعادة debug.keystore من debug.keystore.base64 ثم منح صلاحية chmod +x gradlew وتشغيل ./gradlew :app:assembleDebug --stacktrace ورفع app/build/outputs/apk/debug/app-debug.apk كـ Artifact)
+الملفات التي تم تعديل صلاحياتها / التحقق من وجودها:
+gradlew (صلاحية 755 قابلة للتنفيذ — موجود في جذر المشروع)
+تأكيد وجود جميع ملفات Gradle وFirebase المطلوبة في مكانها الصحيح:
+gradlew — موجود (755)
+gradlew.bat — موجود
+gradle/wrapper/gradle-wrapper.properties — موجود (gradle-9.3.1-bin.zip، متوافق مع JDK 17+)
+gradle/wrapper/gradle-wrapper.jar — موجود
+gradle/libs.versions.toml — موجود
+gradle.properties — موجود
+settings.gradle.kts — موجود
+build.gradle.kts — موجود
+app/build.gradle.kts — موجود
+app/src/main/AndroidManifest.xml — موجود
+app/google-services.json — موجود (دون تعديل أو حذف)
+app/src/main/res/values/firebase_applet_config.xml — موجود (دون تعديل أو حذف)
+debug.keystore.base64 — موجود (دون تعديل أو حذف، ويُفك تلقائيًا داخل GitHub Actions للحفاظ على نفس بصمة التوقيع)
+.github/workflows/main.yml — موجود
+حل المشكل الأحمر
+Screenshot_20261227-094150.png
+Screenshot_20261227-094150.png
+Gemini Helium
+Ran for 1m 16s
+
+Worked for 1m 16s
+سبب الرسالة الحمراء هو أن مزوّد الدخول برقم الهاتف (Phone Auth / SMS) غير مفعّل حاليًا في مشروع Firebase، لذلك كان يظهر خطأ إنجليزي خام (ERROR_OPERATION_NOT_ALLOWED).
+تم إصلاح المشكل: تحويل الرسالة إلى تنبيه عربي واضح وهادئ مع زر مباشر «المتابعة الآن بحساب Google» (المفعّل ويعمل مباشرة)، إضافةً إلى تصحيح اتجاه حقل رقم الهاتف ليظهر بشكل صحيح من اليسار لليمين (+213 779953768). لتفعيل رسائل SMS مستقبلاً، افتح لوحة تحكم Firebase ثم Authentication → Sign-in method → Phone وفعّل الخيار.
+Fix the errors in the app
+Gemini Helium
+Ran for 1m 7s
+
+Worked for 1m 7s
+تمت إزالة مسار التحقق عبر SMS (PhoneAuthProvider) من شاشة تسجيل الدخول لأنه غير مفعّل في مشروع Firebase الحالي وهو ما كان يسبّب أخطاء reCAPTCHA وPlay Integrity وERROR_OPERATION_NOT_ALLOWED (17006). التطبيق يعتمد الآن حصريًا على تسجيل الدخول المفعّل والجاهز عبر Google / Gmail مع إمكانية إضافة رقم الهاتف الجزائري (+213) داخل شاشة «حسابي» بعد الدخول، وتم البناء بنجاح دون أخطاء.
+dznassimd703@gmail.com اكتب هذا هنا
+Gemini Helium
+Ran for 4s
+
+Worked for 4s
+لا يمكنني إدخال dznassimd703@gmail.com مباشرة داخل نافذة تسجيل الدخول في المعاينة لأنني لا أتحكم في شاشة المحاكي.
+اضغط على «الدخول بحساب Google / Gmail» داخل التطبيق واكتب dznassimd703@gmail.com مباشرة في نافذة Google، أو أخبرني إذا كنت تقصد عرضه كبريد تواصل/دعم داخل شاشة «حسابي والإعدادات».
+أريد حل هذا المشكل، وأيضا أريد إمكانية فتح الدردشة وإضافة التعليقات والتفاعل معها. وأيضا الأعمال التي يعرضها الحرفي لا تكون حقيقية ولكن مصممة بذكاء اصطناعي، ألزمهم أن يقوموا برفع صور حقيقية مصورة من هاتفهم أو فيديوهات تكون حقيقية ليس بالـ AI. واحذف صور الـ AI، لا أريد أن أراها هنا. يمكن فقط تصاميم بالـ AI عادي، ولكن صور العمل لا يمكن بالـ AI. هكذا هو الشرط. والآن تعمل بشكل جيد التسجيل. وأريد أيضا تعديل واجهة التطبيق لكي تكون مناسبة. وأريد التطبيق يشمل جميع الحرف الموجودة أو المشهورة في ولاية البويرة اعتمادا على وزارة الحرف المهنية في البويرة والحرف اليدوية.
+Screenshot_20261227-100208.png
+Screenshot_20261227-100208.png
+Gemini Helium
+Ran for 5m 51s
+
+Worked for 5m 50s
+Diagnose and fix permissions error
+Done
+Research Bouira crafts and trades
+Done
+Remove AI work photos and seed data
+Done
+Enforce real phone photos and videos
+Done
+Enable interactive chats and comments
+Done
+Polish screens and verify build
+Done
+تم حل مشكلة الصلاحيات وتنفيذ جميع التعديلات المطلوبة بنجاح، كما تم تحديث قواعد قاعدة البيانات وبناء التطبيق دون أخطاء:
+حل خطأ الصلاحيات وتفعيل الدردشة والتعليقات: تم تعديل قواعد Firestore ونشرها بحيث تُفتح المحادثات الجديدة مباشرة بدون خطأ PERMISSION_DENIED، مع دعم الإعجاب بالتعليقات، الرد على تعليق محدد، حذف تعليقاتك، ومراسلة صاحب التعليق مباشرة، وعرض رسائل خطأ عربية واضحة.
+حذف صور الأعمال المصممة بالذكاء الاصطناعي: حُذفت جميع صور الأعمال التجريبية الأربعة مع الإبقاء فقط على شعار التطبيق (hirfa_app_icon) وتحديث واجهة الدخول ببطاقة شعار نظيفة، وإلغاء المنشورات الوهمية.
+إلزامية الصور والفيديوهات الحقيقية: عند نشر «عمل حرفي» أصبح من الضروري تصوير صورة/فيديو مباشرة من كاميرا الهاتف أو اختيار ملف حقيقي من المعرض، مع تعهد إلزامي بعدم استخدام محتوى مولَّد بالذكاء الاصطناعي، وإظهار شارة توثيق على الأعمال الحقيقية (مع فرض ذلك أيضاً داخل قواعد الخادم).
+تضمين حرف ولاية البويرة كاملةً: تم تحديث الدليل وشاشات النشر والتصفية لتشمل 32 حرفة تقليدية ومهنة متخصصة مشهورة في ولاية البويرة (مثل الفخار والخزف، الزربية والنسيج، الألبسة التقليدية، الحلي الفضية، النقش على الحجر، زيت الزيتون، السباكة، التبريد والتكييف، الكهرباء، النجارة بأنواعها، البناء والتبليط، BA13، الخياطة، الحلويات، الصيانة، السيارات والفلاحة) مع إمكانية اختيار الحرفة في الملف الشخصي ليظهر الحرفي مباشرة في تبويب «اكتشف».
+عندما قمت بتسجيل الصوت سجل ولكن لم يسمع الصوت عندما ضغطوا ليسمعوه. وأيضا أريد أن تضيف ميزة أن الزبون أو الحرفي إنه في حالة نشاط أو ليس في حالة نشاط. وأيضا أضف ميزة عندما كتابة رسالة يمكن حذفها عند الزبون وعند الذي يريد حذفها. وأيضا أضف ميزة حضر الزبون أو الحرفي إذا كان ذلك غير جيد. وأيضا أضف ميزة تقييم الحرفي، وإذا كان التقييم سيء، هناك سوف يحظر حسابه مباشرة. تلقائيا
+Screenshot_20261227-101457.png
+Screenshot_20261227-101457.png
+Gemini Helium
+Ran for 6m 33s
+
+Worked for 6m 32s
+Update schema and security rules
+Done
+Fix voice recording playback audio
+Done
+Add presence, delete, block, ratings
+Done
+Deploy rules and verify build
+Done
+تم تنفيذ جميع الإصلاحات والميزات المطلوبة وتحديث قواعد قاعدة البيانات وبناء التطبيق بنجاح:
+إصلاح صوت الرسائل الصوتية ومظهرها: تم ضبط مسجّل الصوت ومشغّله ليخرج الصوت بوضوح على نفس الجهاز وعبر الأجهزة المختلفة (مع حفظ الصوت داخل الرسالة للرسائل حتى دقيقة واحدة)، وإضافة تنبيه واضح إذا كان صوت الوسائط مكتوماً في الهاتف، وإصلاح ألوان شريط التشغيل في الوضع الليلي.
+حالة النشاط (نشط / غير نشط): يظهر الآن مؤشر أخضر مباشر بحالة «نشط الآن» أو وقت «آخر ظهور» للزبون والحرفي داخل الدردشة وقائمة الرسائل ودليل الحرفيين وبطاقة الحرفي، ويتحدث تلقائياً عند فتح التطبيق أو الخروج منه أو تسجيل الخروج.
+حذف الرسائل: بالضغط المطوّل على أي رسالة (أو أيقونة الحذف بجانبها) يمكنك اختيار «حذف لدي فقط» أو «حذف لدى الجميع» (لرسائلك المرسلة فتتحول إلى «تم حذف هذه الرسالة»).
+حظر الزبون أو الحرفي: يمكنك حظر أو إلغاء حظر أي مستخدم من قائمة الخيارات داخل المحادثة أو بطاقة الحرفي؛ تختفي منشوراته ويتوقف إرسال الرسائل معه، ويمكنك إدارة المحظورين من «المستخدمون المحظورون» في شاشة حسابي.
+تقييم الحرفي والحظر التلقائي: يمكن للزبائن تقييم الحرفي من 1 إلى 5 نجوم مع تعليق داخل بطاقته، وعند تكرار التقييمات السيئة (نجمتين أو أقل) يُحظر حساب الحرفي تلقائياً ويُخفى من الدليل والصفحة الرئيسية مع منع نشر أعمال جديدة.
+تم نشر قواعد الأمان الجديدة والتحقق من نجاح البناء بالكامل (كما نجحت اختبارات القواعد 5 من 5).
+ولكن بعد التحقق انه ليس جيد
+Gemini Helium
+Ran for 3m 25s
+
+Worked for 3m 25s
+تم تنفيذ تحسينات وإصلاحات مباشرة في التطبيق ونشر قواعد الحماية المحدّثة بنجاح:
+تحسين تسجيل وتشغيل الرسائل الصوتية: التحقق من مدة التسجيل الفعلية عند الحفظ، إبقاء ملف الصوت مفتوحًا أثناء التجهيز غير المتزامن، وإزالة التضييق على شريط التقدم لتحسين شكله واستجابته باللمس في الوضع الليلي والنهاري. (ملاحظة: التسجيلات القديمة المحفوظة قبل التحديث قد تكون متوفرة على جهاز المرسل فقط، جرّب تسجيل رسالة صوتية جديدة).
+تحسين تصميم المحادثة وإضافة حالة النشاط: إزالة أيقونة الحذف الجانبية لإعطاء مساحة أوسع للرسائل مع إبقاء خيار الحذف عند الضغط أو الضغط المطوّل وإضافة وقت الرسالة، كما تمت إضافة نقطة حالة النشاط (نشط الآن) على بطاقات المنشورات في الرئيسية.
+قواعد البيانات والحماية: تأمين حقول الحظر والتقييم وحذف الرسائل ضد الحقول الاختيارية الناقصة، واجتازت اختبارات المحاكي بالكامل وتم نشر القواعد وبناء التطبيق بنجاح.
+لكي أصلح ما لم يعجبك بدقة: أي جزء تحديدًا لاحظت فيه مشكلة بعد التحقق (تشغيل الصوت، شكل المحادثة، حالة النشاط، الحظر، أم التقييم والحظر التلقائي)؟ وإذا أمكن، أرسل لقطة شاشة للجزء الذي تقصده وسأعالجه فورًا.
+تقييم الحرفي والحظر التلقائي: يمكن للزبائن تقييم الحرفي من 1 إلى 5 نجوم مع تعليق داخل بطاقته، وعند تكرار التقييمات السيئة (نجمتين أو أقل) يُحظر حساب الحرفي تلقائياً ويُخفى من الدليل والصفحة الرئيسية مع منع نشر أعمال جديدة.
+ولكن بعد التحقق انه ليس جيد ثم يحظر
+Gemini Helium
+Ran for 3m 43s
+
+Worked for 3m 43s
+تم تعديل نظام التقييم والحظر ليعمل على مرحلتين (التحقق أولاً ثم الحظر):
+عدم الحظر الفوري وإلزامية التوضيح: عند تقييم حرفي بنجمة أو نجمتين يجب على الزبون اختيار سبب (مثل: جودة العمل ضعيفة، تأخر، سعر غير متفق عليه، سوء معاملة) أو كتابة توضيح للمشكلة. وعند تكرار التقييمات السيئة لا يُحظر الحرفي مباشرة، بل يوضع حسابه في حالة «قيد التحقق والمراجعة» ويبقى ظاهراً حتى يتم التأكد.
+لوحة التحقق قبل الحظر للمشرف: أُضيفت قائمة «التحقق من التقييمات قبل الحظر» داخل شاشة «حسابي والإعدادات» (ولوح قرار داخل بطاقة الحرفي) لمراجعة التعليقات والأسباب والأعمال الحقيقية، مع خيارين: «تأكيد عدم الجودة وحظر» (فيُخفى الحساب من الدليل والرئيسية ويُمنع نشر أعمال جديدة حتى من جهة الخادم) أو «جيد — إلغاء التنبيه» لإغلاق المراجعة دون حظر، بالإضافة إلى إمكانية رفع الحظر لاحقاً.
+الحماية والاختبار: تم تحديث قواعد الأمان لمنع أي مستخدم عادي من حظر حرفي مباشرة أو نشر أعمال جديدة من حساب محظور، واجتازت جميع الاختبارات ونُشرت القواعد واكتمل بناء التطبيق بنجاح.
+هل توجد ميزة أن الحرفي أو الزبون عندما ينشر منشور يمكنه لاحقا حذفه أو التعديل عليه؟ إذا لم توجد، طبقها وصممها. إذا وجدت، خلاص.
+Gemini Helium
+Ran for 2m 3s
+
+Worked for 2m 2s
+لم تكن واجهة تعديل وحذف المنشورات موجودة في التطبيق (كانت الصلاحيات مفعّلة في قواعد القاعدة فقط)، لذلك أُضيفت وصُممت بالكامل الآن لكل من الحرفي والزبون:
+من الصفحة الرئيسية مباشرة: تظهر لأي صاحب منشور قائمة خيارات (⋮) وزرّا «تعديل» و**«حذف»** على منشوره فقط (بدلاً من أزرار الدردشة والاتصال على منشورك نفسه).
+من قسم «منشوراتي» في «حسابي والإعدادات»: بطاقة مخصصة تجمع كل أعمالك الحرفية وطلباتك في مكان واحد لتعديلها أو حذفها بسرعة دون الحاجة للبحث عنها.
+نافذة التعديل والتأكيد: تتيح تعديل العنوان، الوصف، الحرفة، البلدية، والسعر/الميزانية مع التحقق من البيانات، ونافذة تأكيد قبل الحذف النهائي، وتم بناء التطبيق بنجاح.
+وأيضا أريد منك أن تضيف ميزة أن للحرفي عندما يضع منشور في حسابه الحرفي الذي يضع فيه منشوراته داخل التطبيق وإعلاناته داخل التطبيق على أعماله، يمكن أن يضيف رابط لصفحته على الفيسبوك وعلى الانستغرام لكي الزبون يدخل إليه على الفيسبوك لكي يرى مباشرة وبشكل ممتاز
+Gemini Helium
+Ran for 3m 57s
+
+Worked for 3m 58s
+تمت إضافة ميزة روابط فيسبوك وإنستغرام للحرفيين بالكامل:
+يمكن للحرفي إضافة رابط صفحته على فيسبوك وإنستغرام (أو اسم الحساب بصيغة @username) عند نشر أي عمل حرفي / إعلان أو عند تعديل المنشور لاحقاً، كما يمكن حفظهما مرة واحدة داخل حسابي ← تعديل بيانات حسابي ليُملآ تلقائياً في المنشورات الجديدة.
+تظهر أزرار مباشرة لفتح فيسبوك وإنستغرام داخل كل منشور حرفي وفي بطاقة الحرفي وصفحة حسابه، ليتمكن الزبون من الدخول مباشرة ومشاهدة أعماله.
+يتم التحقق من سلامة الروابط تلقائياً وقبول روابط فيسبوك وإنستغرام الآمنة (http/https) فقط سواء في التطبيق أو في قواعد قاعدة البيانات (تم اختبار القواعد بنجاح 6/6 ونشرها).
+تم بناء التطبيق والتحقق منه بنجاح بدون أخطاء.
+ولكن ميزة التحقق من تقييمات قبل الحظر كيف لم أفهمها؟ إذا هذا التطبيق موجه للمستخدمين الحرفيين والزبائن. هل هو الذي يتحقق من التقييم قبل الحظر أو كيف؟ لم أفهم هذه الميزة. وهل هو التطبيق تلقائيا هو الذي يقوم بالتحقق قبل الحذف؟ لأنه ربما يأتي واحد يفعل شرا لحرفي ممتاز ويحضره والحساب يحظر وهو لم يفعل شيء. هذا المبدأ الذي أخاف منه وأنا أريد أن تعدل وتصمم بشكل ممتاز وتعمل على هذا المبدأ.
+Gemini Helium
+Ran for 2m 56s
+
+Worked for 2m 56s
+لا، التطبيق لا يحظر ولا يحذف أي حرفي تلقائياً، ولا يمكن لأي شخص واحد (أو حتى حسابين متفقين) أن يضر حرفياً ممتازاً أو يحظر حسابه. المراجعة تتم يدوياً بالكامل عبر إدارة التطبيق (حسابي المشرف: lamsatibda3dz@gmail.com وdznassimd703@gmail.com)، كما أن الحظر الشخصي يخفي الشخص من هاتف المستخدم نفسه فقط ولا يؤثر على حساب الحرفي داخل التطبيق.
+وقد قمت بتطوير النظام الآن ليكون أكثر عدالة وحماية للحرفيين من أي تقييم كيدي:
+رفع شرط المراجعة: لا يُحال أي حساب إلى قائمة المراجعة الخاصة إلا إذا تلقى 3 تقييمات منخفضة أو أكثر من حسابات مختلفة مع متوسط أقل من 2.5 / 5 (مفروض أيضاً داخل قواعد الخادم).
+إخفاء تنبيه المراجعة عن الزبائن: لا يرى الزبائن أي رسالة تحذير أو تشويه لسمعة الحرفي قبل التحقق الفعلي؛ يظهر التنبيه بشكل خاص للحرفي وللإدارة فقط.
+حق الرد والاعتراض للحرفي: يمكن للحرفي الآن كتابة رد علني على أي تقييم لتوضيح موقفه للزبائن، وإرسال توضيح أو اعتراض خاص للإدارة يظهر مباشرة أمام المشرف قبل اتخاذ أي قرار بالحظر أو التبرئة.
+تم اختبار القواعد الجديدة (6/6) ونشرها وبناء التطبيق بنجاح بدون أخطاء.
+لا، لا أريد دور الإدارة لأنني أريد تصميم هذا التطبيق ولا أعود إلى الإدارة والبرمجة. أريد أن يكون بشكل تلقائي ولكن مع هذه الميزات التي أضفتها أنت، مع حق الرد للحرفي
+ويكون الحظر ليس وهمي ليس وهمي بل يكون حظر حقيقي على مستوى حساب الذي قام بحظر هذا الحرفي وعلى حساب الحرفي لكي لا يستطيع العودة مباشرة. والتقييمات تدل على معيار معاملته تكون سيئة والخدمة التي يقدمها غير متقنة ويسرق في المعاملة أو هذه المعاملات المشهورة السيئة، هذه هي المعايير. أو يتعامل مع أعمال غير مناسبة أو مخالفة للدين الإسلامي كالربا والغش والكذب.
+Gemini Helium
+Ran for 5m 43s
+
+Worked for 5m 43s
+Update data model and ethics criteria
+Done
+Update automatic ban and block rules
+Done
+Remove admin panel and update screens
+Done
+Test rules, deploy, and compile app
+Done
+تمت إزالة دور الإدارة بالكامل وتحويل التطبيق إلى نظام تلقائي وعادل يعمل وحده بناءً على معايير الأخلاق الإسلامية وجودة الخدمة (سوء المعاملة، عدم الإتقان، الغش أو الكذب، السرقة أو الزيادة غير المتفق عليها، المخالفات الدينية كالربا أو الأعمال غير اللائقة، وعدم الالتزام بالموعد).
+لا يتأثر الحرفي بتقييم أو تقييمين، وعند وصول الشكاوى المستقلة إلى 3 (متوسط أقل من 2.5) تُمنح له مهلة خاصة لمدة 48 ساعة للرد على كل تقييم ونشر بيان دفاعه للزبائن، ثم يُفعَّل حظر حقيقي تلقائي على مستوى الخادم عند 4 شكاوى فأكثر أو استمرار المتوسط أقل من 2.0 بعد المهلة (لمدة 30 يوماً مع منع النشر والرسائل وحذف البطاقة للتحايل، وحظر دائم عند 6 شكاوى فأكثر بمتوسط أقل من 2.0).
+كما أصبح الحظر بين المستخدمين حظراً حقيقياً متبادلاً على مستوى الخادم يمنع الطرف المحظور تماماً من إرسال أي رسائل ويُخفي الحسابين عن بعضهما، وتم تحديث القواعد الأمنية واختبارها ونشرها وبناء التطبيق بنجاح.
+وأيضا أريد منك أن تضيف اللغة الفرنسية بالتطبيق، وتكون كما العادة كل شيء يكون بالفرنسية.
+Gemini Helium
+Ran for 10m 32s
+
+Worked for 8m 39s
+Audit all app screens and text
+Done
+Build Arabic and French language system
+Done
+Translate all screens and Bouira crafts
+Done
+Add language switcher and compile app
+Done
+اعتمد على هذه الصور وأنت اربط المعلومات وكل شيء، وصمم لي أفضل أيقونة تكون مناسبة لهذا التطبيق، ولكن يكون حجمها مناسب في أيقونة الهاتف في القوائم في الهاتف وفي الإعدادات القوائم أيضا، تكون مناسبة ممتازة بكل شيء.
+1798367755048.png
+1798367755048.png
+1798367605075.png
+1798367605075.png
+
+Worked for 1m 51s
+تم تصميم أيقونة تطبيق حِرفة البويرة جديدة وموحّدة تجمع بين القوس الذهبي، جبال جرجرة، الفخار القبائلي، أدوات الحرف، والمصافحة التي تشكّل أساس الثقة، بدون نصوص صغيرة لتبقى واضحة وحادة في الشاشة الرئيسية وقوائم التطبيقات والإعدادات.
+ضبطت مقاسات الأيقونة المتكيفة (66dp داخل منطقة الأمان) والأيقونات المربعة والدائرية بجميع الدقات مع خلفية متطابقة تماماً لمنع أي قص أو حواف، وتم أيضاً تحديث الشعار داخل شاشة تسجيل الدخول. كما اكتمل دعم اللغة الفرنسية بالكامل مع التبديل الفوري بين العربية (RTL) والفرنسية (LTR) من شاشة الدخول والإعدادات، وتم بناء التطبيق بنجاح.
+https://ubpqxlrqavvonczuxblc.supabase.cosb_publishable__djChxEez_0-UEv_WvJ2BA_H4MN8pfg
+خلاص جلبت لك هذ
+Integrate Supabase into this Android Studio project for "حرفة بويرة" and deliver a complete, ready-to-use end-to-end implementation covering online sync, cross-municipality communication across Bouira, local JSON backup, real profile photo verification, and SQL/RLS setup.
+Credentials:
+Project URL: https://ubpqxlrqavvonczuxblc.supabase.co
+Publishable / Anon Key: sb_publishable__djChxEez_0-UEv_WvJ2BA_H4MN8pfg
+Core Architecture & Requirements:
+Secure Config & Dependencies:
+Store SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in local.properties / BuildConfig (never hardcode across UI files).
+Add INTERNET permission and Supabase client modules (Auth, Postgrest, Storage).
+Avoid SHA-1 / Google Sign-In dependencies; use email/password or OTP auth flow cleanly.
+Multi-Municipality Search & Communication (Bouira - Default All Municipalities):
+Support users (customers & craftsmen), municipalities (all communes of Bouira including El Asnam / الأصنام, Bouira, Sour El Ghozlane, Lakhdaria, etc.), categories, profiles, service listings, reviews, and contact/request threads.
+Default discovery/search MUST load all municipalities in Bouira (never hard-lock queries to El Asnam only), with an optional municipality filter and "All Municipalities" reset.
+Enable customers from any municipality to view and contact craftsmen from any other municipality.
+Implement offline-first caching + incremental sync with Supabase using updated_at timestamps and conflict resolution.
+Track explicit sync states (synced, pending, failed): queue offline requests/messages as pending and auto-flush when connectivity returns.
+Local JSON Backup & Restore:
+Export/import a structured local JSON backup of non-sensitive data only (preferences, drafts, cached listings/history, sync queue metadata).
+Strictly exclude auth tokens, passwords, and service_role keys from JSON backups.
+Validate JSON schema and version before restoring.
+Real Profile Photo Upload & Anti-AI Gate (Customers & Craftsmen):
+Allow both customers and craftsmen to attach a profile photo from camera or gallery, compressing client-side (max dimensions + JPEG quality) for low-end Android devices.
+Upload to the Supabase Storage bucket avatars using user-scoped paths and public/authenticated read policies so profiles and avatars render across all municipalities.
+Multi-layer "Real Photo Only (No AI)" verification pipeline:
+a) Inspect EXIF/metadata cues, dimensions, and aspect ratio heuristics without unfairly rejecting lightly edited photos.
+b) Run lightweight local heuristic checks (over-smoothing / synthetic uniformity signals).
+c) Support an optional server-side hook via a Supabase Edge Function returning status: verified | needs_review | rejected_ai (no secret third-party API keys inside the Android app).
+d) Handle borderline cases with needs_review and clear Arabic feedback instead of blind blocking.
+e) Provide an optional live-camera selfie liveness check for craftsmen verification badges.
+Ready-to-Run SQL Schema, Storage & RLS Setup:
+Generate a complete SQL migration file (e.g., supabase/migrations/hirfa_bouira.sql) and a short setup checklist covering tables, indexes, avatars bucket creation, and RLS policies so users can read public listings/avatars across municipalities while only mutating their own rows/files.
+Performance & UX:
+Keep UI lightweight with minimal animations, pagination, clean Arabic RTL support, optional dark/minimalist styling, and clear loading/error/retry states
